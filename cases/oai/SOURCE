@@ -1,4 +1,4 @@
 3.1 v3.1-dev 642ee90575f60233302ad3e82f9de83e02996532
-3.2 v3.2-dev 6d86f6560681d0c461cd06b3faa80814aa120fda
-3.3 v3.3-dev 0c9aaef2ee5efeb508510c482bcfee77ee79716c
+3.2 v3.2-dev 15f3c59fd9cb88e33389a901e94b5d1a7c36fe3e
+3.3 v3.3-dev b42999b06a580ef5a997b76395e00a9eac96b411
 3.0 main 4f86429f134f7e48b6351563549b4502fc69de52 _archive_/schemas/v3.0 (schema + pass examples; the OAI keeps no 3.0 fail tests)
