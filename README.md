@@ -32,6 +32,17 @@ The AE cases are one valid base document per version plus one mutation each. The
 section, and whether the schema or only the prose decides it. Where the official schema and the prose disagree, the
 prose wins and the case carries a `note` (today: the 3.0 schema does not enforce the component-key pattern).
 
+## Upstream issues
+
+`issues.yml` logs issues filed against a tool that cite cases from this suite: the tool, the issue, its state when last
+checked, and the case ids it names. `scripts/issues.py` checks every tool and case id against the latest run (`--check`
+fails on one that does not exist) and writes the log into `docs/data/latest.json`; `run.py` does the same on every run,
+so each dated result records the issues known that day. The report marks each cited result with ⚑ and links the issue.
+
+To read one tool's misses, pick it on the report or link straight to them:
+`https://openapi-conformance.apievangelist.com/#tool=redocly&misses=1`. Each row gives the expected result, the tool's
+verdict and exit code, and its output.
+
 ## Reference
 
 `scripts/schema-check.mjs` validates against the official schema the way the OAI's own test runner does

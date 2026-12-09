@@ -86,6 +86,11 @@ def main():
         order = [t['id'] for t in yaml.safe_load(open(f'{SUITE}/tools.yml'))['tools']]
         meta = dict(sorted(meta.items(), key=lambda kv: order.index(kv[0]) if kv[0] in order else 99))
     doc = {'date': date, 'tools': meta,'cases': [{k: c[k] for k in ('id', 'suite', 'version', 'level', 'expect', 'rule', 'spec', 'file', 'note') if k in c} for c in cases], 'results': rows}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import issues as upstream  # issues.yml: upstream issues that cite cases, recorded with every run
+    doc['issues'] = upstream.load()
+    for b in upstream.check(doc['issues'], doc):
+        print('WARNING issues.yml:', b)
     os.makedirs(f'{SUITE}/results', exist_ok=True); os.makedirs(f'{SUITE}/docs/data', exist_ok=True)
     for p in (f'{SUITE}/results/{date}.json', f'{SUITE}/docs/data/latest.json'):
         json.dump(doc, open(p, 'w'), indent=1)
