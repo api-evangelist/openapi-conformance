@@ -1,0 +1,35 @@
+# Upstream issues filed against a tool, citing cases from this suite.
+# One entry per issue. `cases` are the case ids the issue names; the report page shows the issue
+# beside each of those results, and on the tool's non-passing list. scripts/issues.py checks every
+# tool and case id against the latest run and fails on one that does not exist.
+# state is what the issue said when last checked; `checked` is that date. Re-check before quoting it.
+issues:
+  - tool: redocly
+    url: https://github.com/Redocly/redocly-cli/issues/3608
+    title: Validate HTTP header names and allowReserved parameter usage
+    filed_by: jeremyfiel
+    filed: 2026-12-07
+    state: open
+    checked: 2026-12-09
+    cases:
+      - oai-3.2-fail-parameter-object-header-name
+      - oai-3.1-fail-parameter-object-header-allowReserved
+      - oai-3.2-fail-parameter-object-header-allowReserved
+      - oai-3.2-fail-parameter-object-cookie-allowReserved
+  - tool: redocly
+    url: https://github.com/Redocly/redocly-cli/issues/3611
+    title: Add spec checks for security scheme names and Link operation targets
+    filed_by: jeremyfiel
+    filed: 2026-12-07
+    state: open
+    checked: 2026-12-09
+    note: >-
+      The issue notes that some OAI pass fixtures contain Links whose operation targets do not exist, so a
+      fixed rule may flag those valid cases until the OAI updates them.
+    cases:
+      - ae-3.0.4-invalid-undefined-security-scheme
+      - ae-3.1.1-invalid-undefined-security-scheme
+      - ae-3.2.0-invalid-undefined-security-scheme
+      - ae-3.0.4-invalid-link-unknown-operation
+      - ae-3.1.1-invalid-link-unknown-operation
+      - ae-3.2.0-invalid-link-unknown-operation

@@ -46906,5 +46906,40 @@
    "exit": 1,
    "tail": "crit: Microsoft.OpenApi.Hidi.Handlers.ValidateCommandHandler[0]\n      Could not validate the document, reason: OpenAPI specification version '3.3.0' is not supported."
   }
+ ],
+ "issues": [
+  {
+   "tool": "redocly",
+   "url": "https://github.com/Redocly/redocly-cli/issues/3608",
+   "title": "Validate HTTP header names and allowReserved parameter usage",
+   "filed_by": "jeremyfiel",
+   "filed": "2026-12-07",
+   "state": "open",
+   "checked": "2026-12-09",
+   "cases": [
+    "oai-3.2-fail-parameter-object-header-name",
+    "oai-3.1-fail-parameter-object-header-allowReserved",
+    "oai-3.2-fail-parameter-object-header-allowReserved",
+    "oai-3.2-fail-parameter-object-cookie-allowReserved"
+   ]
+  },
+  {
+   "tool": "redocly",
+   "url": "https://github.com/Redocly/redocly-cli/issues/3611",
+   "title": "Add spec checks for security scheme names and Link operation targets",
+   "filed_by": "jeremyfiel",
+   "filed": "2026-12-07",
+   "state": "open",
+   "checked": "2026-12-09",
+   "note": "The issue notes that some OAI pass fixtures contain Links whose operation targets do not exist, so a fixed rule may flag those valid cases until the OAI updates them.",
+   "cases": [
+    "ae-3.0.4-invalid-undefined-security-scheme",
+    "ae-3.1.1-invalid-undefined-security-scheme",
+    "ae-3.2.0-invalid-undefined-security-scheme",
+    "ae-3.0.4-invalid-link-unknown-operation",
+    "ae-3.1.1-invalid-link-unknown-operation",
+    "ae-3.2.0-invalid-link-unknown-operation"
+   ]
+  }
  ]
 }
