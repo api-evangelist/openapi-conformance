@@ -224,13 +224,14 @@ cases:
   level: semantic
   rule: tag names must be unique
   spec: https://spec.openapis.org/oas/v3.0.4.html#openapi-object
-- id: ae-3.0.4-invalid-server-variable-default-not-in-enum
-  file: invalid-server-variable-default-not-in-enum.openapi.yaml
+- id: ae-3.0.4-valid-server-variable-default-not-in-enum
+  file: valid-server-variable-default-not-in-enum.openapi.yaml
   version: 3.0.4
-  expect: invalid
+  expect: valid
   level: semantic
-  rule: a server variable default must be one of its enum values
+  rule: a server variable default should be one of its enum values
   spec: https://spec.openapis.org/oas/v3.0.4.html#server-variable-object
+  note: OpenAPI 3.0.4 says SHOULD. A warning is appropriate. Membership becomes mandatory in 3.1.
 - id: ae-3.0.4-invalid-link-unknown-operation
   file: invalid-link-unknown-operation.openapi.yaml
   version: 3.0.4
