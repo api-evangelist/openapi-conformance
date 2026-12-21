@@ -5,8 +5,6 @@ TOOLDIR holds node/ (npm installs), py/ (venv), go/ (go install bin), jdk/ + ope
 import datetime, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile, yaml
 from pathlib import Path
 
-from prepare import prepare_examples
-
 # Released OpenAPI versions. Declining a document that claims any other version is the right answer: it is invalid.
 RELEASED = {'3.0.0', '3.0.1', '3.0.2', '3.0.3', '3.0.4', '3.1.0', '3.1.1', '3.1.2', '3.2.0'}
 # Draft lines (the OAI's tests for the next version, on its v<line>-dev branch). No tool owes support for a draft,
@@ -63,7 +61,14 @@ def previous_run(path, only, metadata):
         sys.exit('Case definitions changed. Run all tools or choose a new --date.')
     return old
 
-def main(directory):
+def main():
+    with tempfile.TemporaryDirectory(dir=SUITE) as directory:
+        run_suite(directory)
+
+def run_suite(directory):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import issues as upstream  # issues.yml: upstream issues that cite cases, recorded with every run
+    from prepare import prepare_examples
     a = sys.argv[1:]; only = None; date = datetime.date.today().isoformat()
     tooldir = os.environ.get('OPENAPI_TOOLS', os.path.join(SUITE, '.tools'))
     while a:
@@ -113,8 +118,6 @@ def main(directory):
         order = [t['id'] for t in manifest['tools']]
         meta = dict(sorted(meta.items(), key=lambda kv: order.index(kv[0]) if kv[0] in order else 99))
     doc = {'date': date, 'tools': meta, 'cases': metadata, 'results': rows}
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import issues as upstream  # issues.yml: upstream issues that cite cases, recorded with every run
     doc['issues'] = upstream.load()
     for b in upstream.check(doc['issues'], doc):
         print('WARNING issues.yml:', b)
@@ -124,5 +127,4 @@ def main(directory):
     print(f'{len(rows)} results, {len(tools)} tools, {len(cases)} cases')
 
 if __name__ == '__main__':
-    with tempfile.TemporaryDirectory(dir=SUITE) as directory:
-        main(directory)
+    main()
