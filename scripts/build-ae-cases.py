@@ -40,12 +40,16 @@ def base(v):
 
 # Where the official schema and the spec's prose disagree, the prose wins and the case says so.
 NOTES = {
+    ('valid-server-variable-default-not-in-enum', '3.0.4'): 'OpenAPI 3.0.4 says SHOULD. A warning is appropriate. Membership becomes mandatory in 3.1.',
     ('invalid-component-key', '3.0.4'): 'The spec states the key pattern; the official 3.0 schema lists it as patternProperties without forbidding other keys, so for 3.0 only a validator catches it.',
 }
 LEVEL = {('invalid-component-key', '3.0.4'): 'semantic'}
 
 ALL, V31UP, V32 = VERSIONS, ['3.1.1', '3.2.0'], ['3.2.0']
 P, I = lambda d: d['paths']['/pets'], lambda d: d['paths']['/pets/{petId}']
+
+def server_default_outside_enum(d, v):
+    d['servers'] = [{'url': 'https://{env}.example.com', 'variables': {'env': {'default': 'qa', 'enum': ['prod', 'staging']}}}]
 
 def drop(d, *keys):
     for k in keys: d.pop(k)
@@ -148,8 +152,10 @@ CASES = [
      lambda d, v: I(d)['get'].update(security=[{'bearerAuth': []}])),
     ('invalid-duplicate-tag-name', ALL, 'invalid', 'semantic', 'tag names must be unique', 'openapi-object',
      lambda d, v: d['tags'].append({'name': 'pets', 'description': 'again'})),
-    ('invalid-server-variable-default-not-in-enum', ALL, 'invalid', 'semantic', 'a server variable default must be one of its enum values', 'server-variable-object',
-     lambda d, v: d.update(servers=[{'url': 'https://{env}.example.com', 'variables': {'env': {'default': 'qa', 'enum': ['prod', 'staging']}}}])),
+    ('valid-server-variable-default-not-in-enum', ['3.0.4'], 'valid', 'semantic', 'a server variable default should be one of its enum values', 'server-variable-object',
+     server_default_outside_enum),
+    ('invalid-server-variable-default-not-in-enum', V31UP, 'invalid', 'semantic', 'a server variable default must be one of its enum values', 'server-variable-object',
+     server_default_outside_enum),
     ('invalid-link-unknown-operation', ALL, 'invalid', 'semantic', 'a link operationId must name an existing operation', 'link-object',
      lambda d, v: P(d)['post']['responses']['201'].update(links={'pet': {'operationId': 'fetchPet', 'parameters': {'petId': '$response.body#/id'}}})),
     ('invalid-tag-parent-unknown', V32, 'invalid', 'semantic', 'a tag parent must name a tag that exists', 'tag-object',
