@@ -7,8 +7,7 @@
 # or an `unsupported` pattern says it declined the document's OpenAPI version (scored apart, never as a pass or a fail).
 # Spectral, vacuum and the ReadMe parser decline a version they do not know by falling back to the 3.0 schema's
 # `openapi` pattern (^3.0.x), so that message is their decline.
-# One OAI case (security-scheme-object-examples) $refs https://example.com/api/openapi.json, which 404s. A tool that
-# fails to fetch an external document has not judged the case, so for every tool this pattern means `error`, not a verdict.
+# If a tool fails to fetch an external document, it has not judged the case.
 fetch_error: 'HTTP ERROR 404|404 Not Found|disallowed external reference|only internal refs are supported'
 tools:
   - id: oai-schema
